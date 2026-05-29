@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Toolkit bootstrap scripts for Windows and Ubuntu development hosts.">
+  <title>Toolkit · Mesotron</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --link: #93c5fd;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --code: #020617;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --link: #2563eb;
+        --border: #e2e8f0;
+        --accent: #0284c7;
+        --code: #f1f5f9;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 32rem), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(960px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.14rem;
+    }
+
+    .links,
+    .commands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.12);
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--code);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 64px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Toolkit</p>
+    <h1>Development bootstrap scripts</h1>
+    <p class="subtitle">
+      A compact collection of setup scripts for fresh development hosts. Current targets are Windows and Ubuntu.
+    </p>
+
+    <div class="links" aria-label="Primary links">
+      <a class="button" href="https://github.com/mesotron7x/toolkit">GitHub Repository</a>
+      <a class="button" href="https://github.com/mesotron7x/toolkit/blob/main/README.md">README</a>
+      <a class="button" href="/">Home</a>
+    </div>
+
+    <section class="grid" aria-label="Install commands">
+      <article class="card">
+        <h2>Windows devbox</h2>
+        <p>Installs and configures OpenSSH Server, Google Chrome, Scoop, Git, Vim, and the Windows PowerShell 5 default SSH shell.</p>
+        <pre><code>irm https://raw.githubusercontent.com/mesotron7x/toolkit/main/install-windows-devbox.ps1 | iex</code></pre>
+      </article>
+
+      <article class="card">
+        <h2>Ubuntu devbox</h2>
+        <p>Supports Ubuntu 22.04 or newer. Installs core CLI packages and writes Git, tmux, Vim, and sudoers configuration.</p>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/mesotron7x/toolkit/main/install-ubuntu-devbox.sh | bash</code></pre>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="Script details">
+      <article class="card">
+        <h2>Windows script</h2>
+        <ul>
+          <li>Enables the OpenSSH Server optional feature.</li>
+          <li>Starts and auto-enables the sshd service.</li>
+          <li>Creates or enables the TCP/22 firewall rule.</li>
+          <li>Creates hardened administrator authorized keys configuration.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Ubuntu script</h2>
+        <ul>
+          <li>Installs ca-certificates, curl, git, git-lfs, sudo, tmux, and vim.</li>
+          <li>Writes opinionated ~/.gitconfig, ~/.tmux.conf, and ~/.vimrc files.</li>
+          <li>Accepts GIT_USER_NAME, GIT_USER_EMAIL, and GIT_LFS_URL environment variables.</li>
+          <li>Adds a validated passwordless sudoers entry for the invoking non-root user.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      Inspect remote scripts before executing them on systems you care about.
+    </footer>
+  </main>
+</body>
+</html>
